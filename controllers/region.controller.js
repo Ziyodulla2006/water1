@@ -6,7 +6,7 @@ const addRegion=async (req,res)=>{
         const {name}=req.body
         const newRegions=await pool.query(
            `
-           INSERT INTO regions(name)
+           INSERT INTO district(name)
            VALUES ($1) RETURNING *
            ` ,
            [name]
@@ -22,7 +22,7 @@ const addRegion=async (req,res)=>{
 
 const getRegion=async (req,res)=>{
     try {
-        const result= await pool.query(` SELECT * FROM regions`)
+        const result= await pool.query(` SELECT * FROM district`)
         res.status(200).send(result.rows)
     } catch (error) {
         console.log(error)
@@ -33,7 +33,7 @@ const getRegion=async (req,res)=>{
 const getRegionById=async (req,res)=>{
     try {
         const {id}=req.params
-        const result=await pool.query(`SELECT * FROM regions WHERE id=$1 `,[id])
+        const result=await pool.query(`SELECT * FROM district WHERE id=$1 `,[id])
         if(result.rows.length==0){
             return res.status(404).send({message:"Regions not found"})
         }
@@ -51,7 +51,7 @@ const updateRegion=async (req,res)=>{
         const {name}=req.body
     
         const result=await pool.query(`
-            UPDATE regions SET name=$1 WHERE id=$2 RETURNING *
+            UPDATE district SET name=$1 WHERE id=$2 RETURNING *
             `,[name,id])
     
         if(result.rows.length==0){
@@ -70,7 +70,7 @@ const deleteRegion= async (req,res)=>{
         const {id}=req.params
 
         const result=await pool.query(
-            `DELETE FROM regions WHERE id=$1 RETURNING *`,
+            `DELETE FROM district WHERE id=$1 RETURNING *`,
             [id]
         )
         if(result.rows.length==0){
